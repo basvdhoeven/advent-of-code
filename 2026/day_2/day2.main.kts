@@ -51,3 +51,32 @@ fun optimize(input: String): String {
     return optimizedString
 }
 
+// Idiomatic Kotlin
+//#!/usr/bin/env kotlin
+//
+//import java.io.File
+//
+//val WAYPOINTS = "roygbv"
+//val OPTIMAL_ORDER = "rvbgyo"
+//
+//fun distance(from: Char, to: Char): Int {
+//    val a = WAYPOINTS.indexOf(from).also { require(it >= 0) { "Onbekend waypoint: $from" } }
+//    val b = WAYPOINTS.indexOf(to).also { require(it >= 0) { "Onbekend waypoint: $to" } }
+//    // Vooruit rond de cirkel; hetzelfde waypoint = een volledig rondje (6)
+//    return (b - a - 1).mod(WAYPOINTS.length) + 1
+//}
+//
+//fun totalDistance(instructions: String): Int =
+//    ("r" + instructions).zipWithNext(::distance).sum()
+//
+//fun optimize(input: String): String {
+//    val counts = input.groupingBy { it }.eachCount()
+//    return OPTIMAL_ORDER.map { c -> c.toString().repeat(counts[c] ?: 0) }.joinToString("")
+//}
+//
+//println("day 2")
+//
+//val instructions = File("input.txt").readText().trim()
+//
+//println("Total distance: ${totalDistance(instructions)}")
+//println("Total optimized distance: ${totalDistance(optimize(instructions))}")
